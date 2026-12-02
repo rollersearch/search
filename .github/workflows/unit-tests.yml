@@ -1,11 +1,19 @@
 name: Unit Tests
+
 on:
     push:
+        paths-ignore:
+          - ".editorconfig"
+          - "LICENSE"
+          - "**.md"
         branches:
             - '*.*'
             - main
     pull_request:
-
+        paths-ignore:
+          - ".editorconfig"
+          - "LICENSE"
+          - "**.md"
 defaults:
     run:
         shell: bash
@@ -92,11 +100,13 @@ jobs:
 
             -
                 name: Checkout
-                uses: actions/checkout@v4
+                uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+                with:
+                  persist-credentials: false
 
             -
                 name: 'Set up PHP'
-                uses: 'shivammathur/setup-php@v2'
+                uses: 'shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962' # v2.40.0
                 with:
                     php-version: '${{ matrix.php-version }}'
                     extensions: mbstring, xml, ctype, iconv, intl, bcmath, pdo_sqlite, dom, filter, json, pgsql, pdo, pdo_pgsql, pdo_mysql
